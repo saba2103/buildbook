@@ -1,0 +1,27 @@
+{
+  // Cloudflare Worker config for the BuildBook MCP server.
+  // Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "buildbook-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // nodejs_compat: lets npm packages use the Node APIs Workers support.
+  // global_fetch_strictly_public: needed so the OAuth library can safely
+  // fetch Client ID Metadata Documents (how claude.ai identifies itself).
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+
+  // Public settings. The publishable (anon) key is safe to commit: every
+  // request still runs as the signed-in user, and RLS decides what they see.
+  "vars": {
+    "SUPABASE_URL": "https://qpxduizesiabltgtocoq.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "REPLACE_WITH_YOUR_PUBLISHABLE_KEY"
+  },
+
+  // KV stores OAuth clients, grants and tokens (hashed; props encrypted).
+  // Create it once with:
+  //   npx wrangler kv namespace create OAUTH_KV --binding OAUTH_KV --update-config
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV" }
+  ]
+}
