@@ -138,5 +138,7 @@ npx supabase db push
 
 ## Open questions
 
-- How the MCP server authenticates: the plan is to pass each user's Supabase JWT through so RLS applies, rather than using the service key.
+(Answered: the MCP server signs each user in with Supabase Auth and queries as that user with their JWT, so RLS applies; it never uses the service key. See `mcp/README.md`.)
+
+
 - Whether approval happens in Claude (the user says "approve") or in a small web page. The schema supports both.
