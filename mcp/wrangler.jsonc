@@ -15,7 +15,7 @@
   // request still runs as the signed-in user, and RLS decides what they see.
   "vars": {
     "SUPABASE_URL": "https://qpxduizesiabltgtocoq.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "REPLACE_WITH_YOUR_PUBLISHABLE_KEY"
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_P4VsY00UHbhWe8cd9H-TdQ_Ahlk-eLz"
   },
 
   // KV stores OAuth clients, grants and tokens (hashed; props encrypted).
